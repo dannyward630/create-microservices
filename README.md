@@ -1,6 +1,6 @@
 # create-microservices
 
-Interactive project scaffolder for local-first microservice stacks. It uses the [Flisk CLI](https://github.com/flisk-sh/flisk) to generate the project configuration and service files.
+Interactive project scaffolder for local-first microservice stacks. It uses the [Flisk CLI](https://github.com/flisk-sh/flisk-cli) to generate the project configuration and service files.
 
 This is a project creator, not a replacement for the Flisk runtime. It creates a project and the selected service skeletons; it does not start Docker containers automatically.
 
@@ -11,12 +11,12 @@ This is a project creator, not a replacement for the Flisk runtime. It creates a
 - Tilt
 - Bun 1.2+
 
-Flisk checks machine readiness while initializing a project. See the [Flisk CLI setup guide](https://github.com/flisk-sh/flisk#requirements-and-support) for platform details.
+Flisk checks machine readiness while initializing a project. See the [Flisk CLI setup guide](https://github.com/flisk-sh/flisk-cli/blob/main/docs/quickstart.md) for platform details.
 
 ## Create a project
 
 ```bash
-npm init create-microservices storefront
+npm init microservices storefront
 ```
 
 The interactive prompts ask how many services to create and their names and types (`backend`, `frontend`, `worker`, or `mcp`). Then start the generated stack:
@@ -29,7 +29,7 @@ flisk up main
 The scaffolder ships the Flisk CLI as a dependency, so the CLI is always available while scaffolding. Install it globally as well if you want `flisk` on your PATH:
 
 ```bash
-npm install --global @flisk-sh/flisk@1.3.189
+npm install --global @flisk-sh/flisk@1.4.79
 ```
 
 ## Non-interactive usage
@@ -37,13 +37,13 @@ npm install --global @flisk-sh/flisk@1.3.189
 Create the default API and web services:
 
 ```bash
-npm init create-microservices storefront -- --yes
+npm init microservices storefront -- --yes
 ```
 
 Choose services explicitly:
 
 ```bash
-npm init create-microservices storefront -- \
+npm init microservices storefront -- \
   --stack commerce \
   --service catalog:backend \
   --service storefront:frontend \
