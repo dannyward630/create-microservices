@@ -52,6 +52,25 @@ npm init microservices storefront -- \
 
 The target directory must be empty or new. Existing files are never overwritten.
 
+## Open a project created by 0.1.6
+
+The published 0.1.6 package creates `.tdk/project.json`. Flisk 1.4.79
+looks for `.flisk/project.json`. For a fresh 0.1.6 scaffold that has never
+been started, open its directory in a POSIX shell and run:
+
+```bash
+test -f .tdk/project.json &&
+  mkdir .flisk &&
+  cp .tdk/project.json .flisk/project.json &&
+  flisk project --yes &&
+  flisk config regenerate &&
+  flisk config verify
+```
+
+This keeps the old manifest and service files. Flisk enables the discovered
+stack in the copied manifest, updates the ignore rules, and regenerates the
+current runtime files. The commands stop at `mkdir` if `.flisk` already exists.
+
 ## Publish and install
 
 This project publishes the same versioned package to npm and GitHub Packages when a matching GitHub Release is published. The npm package is `create-microservices`; the executable is `create-microservices`.
